@@ -1,0 +1,64 @@
+# 환경변수 파일과 공개 예제
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!*.env.example
+
+# 인증 정보와 개인 키
+.netrc
+.htpasswd
+.pgpass
+password.txt
+token.txt
+credentials.json
+credentials.yaml
+credentials.yml
+secrets.json
+secrets.yaml
+secrets.yml
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# 로그와 운영 데이터
+logs/
+*.log
+*.log.*
+data/
+volumes/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite*-journal
+*.sqlite*-shm
+*.sqlite*-wal
+
+# 백업과 임시 파일
+backups/
+*.bak
+*.backup
+*.dump
+tmp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# OS와 IDE 생성 파일
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.iml
