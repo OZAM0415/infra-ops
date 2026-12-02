@@ -18,10 +18,25 @@
 | 경로 | 역할 |
 | --- | --- |
 | `services/<service-name>/` | 서비스 전용 `compose.yaml`, Dockerfile, 설정, 스크립트 및 운영 문서 |
+| `services/<service-name>/images/<image-name>/` | 한 서비스가 여러 커스텀 이미지를 빌드할 때 이미지별 Dockerfile과 빌드 파일 |
 | `scripts/` | 여러 서비스에서 공통으로 사용하는 스크립트 |
 | `docs/` | 전체 인프라의 구성과 운영에 관한 문서 |
 
 디렉터리는 필요한 파일을 추가할 때 Git에 포함한다.
+
+## 서비스 구성 방식
+
+독립적으로 배포하는 서비스나 스택마다 디렉터리 하나를 사용한다. 함께 시작하고 운영하는 여러 컨테이너는 한 디렉터리의 `compose.yaml`에 정의한다. 예를 들어 Spark의 master와 worker가 같은 이미지를 쓰고 실행 명령만 다르면 Compose에서 같은 이미지 태그를 참조한다. 빌드 내용이 서로 다른 경우에만 `images/<image-name>/`에 Dockerfile을 나눈다. 공식 이미지로 충분한 MongoDB 같은 서비스는 `compose.yaml`에서 버전을 지정해 사용한다.
+
+## 커스텀 이미지 빌드
+
+Docker Buildx가 설치된 환경에서 저장소 루트의 공용 스크립트를 사용한다. `./scripts/build.sh --list`는 디렉터리의 Dockerfile을 기준으로 빌드 가능 대상을 찾는다.
+
+이미지별 Dockerfile을 선택하려면 `--image <image-name>`을 사용한다. 빌드 인수는 `--build-arg KEY=VALUE`로 전달하며, 전체 옵션은 `./scripts/build.sh --help`로 확인한다.
+
+Dockerfile이 들어 있는 디렉터리가 빌드 컨텍스트다. Compose에서도 해당 하위 이미지의 빌드를 지원하려면 `build.context`를 `./images/<image-name>`으로 지정한다. 각 빌드 컨텍스트의 `.dockerignore`에 `.env`, 비밀 파일, 운영 데이터를 제외한다. [Docker Compose 빌드 명세](https://docs.docker.com/reference/compose-file/build/)
+
+공용 스크립트는 기본 Dockerfile에 `base` variant를 사용하고, `--image`가 있으면 선택한 이미지 이름을 variant로 사용한다. `--custom-version`은 결과 태그의 버전을, `--base-version`은 Dockerfile의 `BASE_IMAGE_VERSION`을 지정한다.
 
 ## 이미지 명명 및 버전 관리
 
