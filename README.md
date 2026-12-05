@@ -34,7 +34,7 @@ Docker Buildx가 설치된 환경에서 저장소 루트의 공용 스크립트�
 
 이미지별 Dockerfile을 선택하려면 `--image <image-name>`을 사용한다. 빌드 인수는 `--build-arg KEY=VALUE`로 전달하며, 전체 옵션은 `./scripts/build.sh --help`로 확인한다.
 
-Dockerfile이 들어 있는 디렉터리가 빌드 컨텍스트다. Compose에서도 해당 하위 이미지의 빌드를 지원하려면 `build.context`를 `./images/<image-name>`으로 지정한다. 각 빌드 컨텍스트의 `.dockerignore`에 `.env`, 비밀 파일, 운영 데이터를 제외한다. [Docker Compose 빌드 명세](https://docs.docker.com/reference/compose-file/build/)
+Dockerfile이 들어 있는 디렉터리가 빌드 컨텍스트다. Compose에서 하위 이미지를 빌드할 때는 `build.context`를 Compose 파일 기준으로 지정한다. 서비스 루트의 Compose는 `./images/<image-name>`을 사용한다. [MariaDB](services/mariadb/README.md)처럼 Compose가 `deploy/<variant>/`에 있으면 `../../images/<image-name>`을 사용한다. 각 빌드 컨텍스트의 `.dockerignore`에 `.env`, 비밀 파일, 운영 데이터를 제외한다. [Docker Compose 빌드 명세](https://docs.docker.com/reference/compose-file/build/)
 
 공용 스크립트는 기본 Dockerfile에 `base` variant를 사용하고, `--image`가 있으면 선택한 이미지 이름을 variant로 사용한다. `--custom-version`은 결과 태그의 버전을, `--base-version`은 Dockerfile의 `BASE_IMAGE_VERSION`을 지정한다.
 
@@ -78,7 +78,7 @@ OCI Image Labels에는 표준 키를 우선 사용한다. `org.opencontainers.im
 1. `services/<service-name>/`를 만들고 서비스에 필요한 파일을 추가한다. Compose를 사용하면 구성 파일 이름은 `compose.yaml`로 지정한다.
 2. 환경변수가 필요하면 `.env.example`에 변수명, 용도, 필수 여부를 적고 공개 가능한 예시 값을 사용한다.
 3. 서비스의 `README.md`에 사전 조건, 실행·종료 방법, 상태 확인 방법을 적는다. 백업이나 복구가 필요하면 해당 절차도 기록한다.
-4. 문서와 구성을 함께 검토한다. Compose 구성은 필요한 변수에 검증용 값을 넣고 서비스 디렉터리에서 `docker compose config --quiet`로 확인할 수 있다.
+4. 문서와 구성을 함께 검토한다. 필요한 변수에 검증용 값을 넣고 Compose 파일이 있는 디렉터리에서 `docker compose config --quiet`를 실행한다.
 
 ## 구성 및 운영 원칙
 

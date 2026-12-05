@@ -1,0 +1,15 @@
+services:
+  mariadb:
+    image: denny415/ozam-platform:mariadb-galera-1.0.0
+    platform: linux/amd64
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: 60s
+    env_file: .env
+    volumes:
+      - galera-data:/var/lib/mysql
+
+volumes:
+  galera-data:
+    external: true
+    name: mariadb-galera-data

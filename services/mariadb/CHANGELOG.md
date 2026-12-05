@@ -11,5 +11,14 @@
 Docker Buildx가 설치된 환경에서 저장소 루트로 이동해 다음 명령을 실행한다.
 
 ```sh
-./scripts/build.sh mariadb --base-version 13.1.2 --custom-version 1.0.0
+./scripts/build.sh mariadb --image standalone \
+  --base-version 13.1.2 --custom-version 1.0.0 --tag mariadb-base-1.0.0
 ```
+
+## galera
+
+### 1.0.0
+
+- 직접 참조하는 부모 이미지는 공식 MariaDB `docker.io/library/mariadb:13.1.2`다. 부모 이미지의 Galera 라이브러리와 rsync SST를 사용한다.
+- 새 이미지 태그는 `denny415/ozam-platform:mariadb-galera-1.0.0`이다. 노드별 Galera 설정, 명시적 Bootstrap, 신규 및 기존 노드 Join, wsrep 기반 헬스체크를 지원한다.
+- AMD64 이미지 빌드와 실행 방법은 [MariaDB README의 Galera 절차](README.md#galera)를 참고한다.

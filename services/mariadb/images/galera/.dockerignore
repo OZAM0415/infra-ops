@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!scripts/entrypoint.sh
+!scripts/healthcheck.sh
+!scripts/init-healthcheck.sh
+!conf.d/galera.cnf
+!conf.d/runtime.cnf

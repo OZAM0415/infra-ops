@@ -1,8 +1,10 @@
+name: mariadb
+
 services:
   mariadb:
     image: ${MARIADB_IMAGE:-denny415/ozam-platform:mariadb-base-${MARIADB_CUSTOM_VERSION:-1.0.0}}
     build:
-      context: .
+      context: ../../images/standalone
       args:
         BASE_IMAGE_VERSION: ${MARIADB_BASE_VERSION:-${MARIADB_VERSION:-13.1.2}}
       labels:

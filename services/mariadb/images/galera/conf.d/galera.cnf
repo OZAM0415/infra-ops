@@ -1,0 +1,8 @@
+[mariadb]
+wsrep_on=ON
+wsrep_provider=/usr/lib/libgalera_smm.so
+binlog_format=ROW
+default_storage_engine=InnoDB
+innodb_doublewrite=ON
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
